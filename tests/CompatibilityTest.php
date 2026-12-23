@@ -12,17 +12,17 @@ use Boson\Contracts\Uri\Factory\Component\UriQueryFactoryInterface;
 use Boson\Contracts\Uri\Factory\Component\UriSchemeFactoryInterface;
 use Boson\Contracts\Uri\Factory\UriFactoryInterface;
 use Boson\Contracts\Uri\UriInterface;
-use Testo\Assert\ExpectNoAssertions;
-use Testo\Test;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Note: Changing the behavior of these tests is allowed ONLY when updating
  *       a MAJOR version of the package.
  */
-#[Test]
-final class CompatibilityTest
+#[Group('boson-php/uri-factory-contracts')]
+final class CompatibilityTest extends TestCase
 {
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testUriFactoryInterfaceCompatibility(): void
     {
         new class implements UriFactoryInterface {
@@ -30,7 +30,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testSchemeFactoryInterfaceCompatibility(): void
     {
         new class implements UriSchemeFactoryInterface {
@@ -38,7 +38,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testQueryFactoryInterfaceCompatibility(): void
     {
         new class implements UriQueryFactoryInterface {
@@ -46,7 +46,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testPathFactoryInterfaceCompatibility(): void
     {
         new class implements UriPathFactoryInterface {

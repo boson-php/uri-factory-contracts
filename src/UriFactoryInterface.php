@@ -8,7 +8,7 @@ use Boson\Contracts\Uri\Factory\Exception\InvalidUriExceptionInterface;
 use Boson\Contracts\Uri\UriInterface;
 
 /**
- * Provides an interface to create URI instances.
+ * Provides interface to create URI instances.
  */
 interface UriFactoryInterface
 {
